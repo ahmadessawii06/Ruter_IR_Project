@@ -1,21 +1,13 @@
-
-# Python 3.12.7
-# Search Engine
+# Required Python version: 3.12.10
 elasticsearch==8.17.2
-
-# Backend & API
 fastapi==0.135.1
 uvicorn==0.41.0
 httpx==0.28.1
-
-# Natural Language Processing
 spacy==3.8.18
 dateparser==1.2.2
 sentence-transformers==5.2.3
-
-# Geographic Extraction
 geonamescache==3.0.2
 countryinfo==0.1.2
-
-# Testing
 pytest==8.4.2
+# spaCy English model (fixed release)
+en-core-web-lg @ https://github.com/explosion/spacy-models/releases/download/en_core_web_lg-3.8.0/en_core_web_lg-3.8.0-py3-none-any.whl
