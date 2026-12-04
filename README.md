@@ -1,2 +1,4 @@
 # Ruter_IR_Project
-مشروع الي بدو يجيب دورنا
+
+# Downloading Requrimentes CMD 
+```bash powershell -ExecutionPolicy Bypass -File .\setup.ps1```
