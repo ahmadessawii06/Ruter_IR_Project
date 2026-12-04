@@ -1,0 +1,14 @@
+
+.venv/
+__pycache__/
+.pytest_cache/
+
+outputs/*.jsonl
+outputs/geo_cache.json
+outputs/*.tmp
+
+.env
+.env.*
+!.env.example
+
+data/
