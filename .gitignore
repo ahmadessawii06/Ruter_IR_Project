@@ -1,14 +1,17 @@
-
+# Python
 .venv/
 __pycache__/
 .pytest_cache/
 
+# Outputs
 outputs/*.jsonl
 outputs/geo_cache.json
 outputs/*.tmp
 
+# Environment
 .env
 .env.*
 !.env.example
 
+# Data
 data/
