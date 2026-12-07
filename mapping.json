@@ -1,0 +1,165 @@
+{
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 0,
+    "max_ngram_diff": 12,
+    "analysis": {
+      "filter": {
+        "edge_3_15": {
+          "type": "edge_ngram",
+          "min_gram": 3,
+          "max_gram": 15
+        },
+        "min_length_3": {
+          "type": "length",
+          "min": 3
+        },
+        "english_stop": {
+          "type": "stop",
+          "stopwords": "_english_"
+        },
+        "porter": {
+          "type": "stemmer",
+          "language": "porter2"
+        }
+      },
+      "analyzer": {
+        "autocomplete_index": {
+          "tokenizer": "standard",
+          "filter": [
+            "lowercase",
+            "edge_3_15"
+          ]
+        },
+        "autocomplete_search": {
+          "tokenizer": "standard",
+          "filter": [
+            "lowercase"
+          ]
+        },
+        "reuters_content": {
+          "char_filter": [
+            "html_strip"
+          ],
+          "tokenizer": "standard",
+          "filter": [
+            "lowercase",
+            "english_stop",
+            "min_length_3",
+            "porter"
+          ]
+        }
+      }
+    }
+  },
+  "mappings": {
+    "dynamic": "strict",
+    "properties": {
+      "id": {
+        "type": "keyword"
+      },
+      "title": {
+        "type": "text",
+        "analyzer": "english",
+        "fields": {
+          "autocomplete": {
+            "type": "text",
+            "analyzer": "autocomplete_index",
+            "search_analyzer": "autocomplete_search"
+          },
+          "keyword": {
+            "type": "keyword",
+            "ignore_above": 512
+          }
+        }
+      },
+      "content": {
+        "type": "text",
+        "analyzer": "reuters_content"
+      },
+      "date": {
+        "type": "date",
+        "format": "yyyy-MM-dd'T'HH:mm:ss"
+      },
+      "raw_date": {
+        "type": "keyword"
+      },
+      "date_source": {
+        "type": "keyword"
+      },
+      "dateline": {
+        "type": "text"
+      },
+      "places": {
+        "type": "keyword"
+      },
+      "topics": {
+        "type": "keyword"
+      },
+      "authors": {
+        "type": "nested",
+        "properties": {
+          "first_name": {
+            "type": "keyword"
+          },
+          "last_name": {
+            "type": "keyword"
+          },
+          "email": {
+            "type": "keyword"
+          }
+        }
+      },
+      "geopoint": {
+        "type": "geo_point"
+      },
+      "geopoint_source": {
+        "type": "keyword"
+      },
+      "temporal_expressions": {
+        "type": "nested",
+        "properties": {
+          "text": {
+            "type": "text"
+          },
+          "value": {
+            "type": "date",
+            "format": "strict_date_optional_time||yyyy"
+          },
+          "end": {
+            "type": "date",
+            "format": "strict_date_optional_time||yyyy"
+          }
+        }
+      },
+      "georeferences": {
+        "type": "nested",
+        "properties": {
+          "text": {
+            "type": "keyword",
+            "fields": {
+              "search": {
+                "type": "text"
+              }
+            }
+          },
+          "name": {
+            "type": "keyword"
+          },
+          "location": {
+            "type": "geo_point"
+          },
+          "country": {
+            "type": "keyword"
+          }
+        }
+      },
+      "content_vector": {
+        "type": "dense_vector",
+        "dims": 384,
+        "index": true,
+        "similarity": "cosine"
+      }
+    }
+  }
+}
